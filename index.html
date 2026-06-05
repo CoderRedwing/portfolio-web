@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajitesh Mishra — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f0e;
+    --bg-surface: #131614;
+    --bg-card: #181b1a;
+    --border: #1f2421;
+    --border-hover: #2a3030;
+    --text-primary: #e8ede9;
+    --text-secondary: #7a8c80;
+    --text-muted: #3d4a40;
+    --accent: #00C896;
+    --accent-dim: #00c89618;
+    --accent-border: #00c89630;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: #000; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 60px;
+    background: rgba(13, 15, 14, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* LAYOUT */
+  main { max-width: 860px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 2.5rem); }
+
+  section { padding: 96px 0 0; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block; height: 1px; width: 48px;
+    background: var(--accent-border);
+  }
+
+  /* HERO */
+  #hero {
+    padding-top: 160px;
+    padding-bottom: 80px;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover { background: #00e0aa; border-color: #00e0aa; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-hover);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ABOUT */
+  .about-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 680px;
+    line-height: 1.85;
+  }
+  .about-text strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .about-text .accent { color: var(--accent); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .skill-group {
+    padding: 1.5rem;
+    background: var(--bg-card);
+  }
+  .skill-group:hover { background: #1b1f1d; }
+  .skill-group-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    transition: all 0.15s;
+  }
+  .tag:hover { border-color: var(--accent-border); color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .project-card {
+    background: var(--bg-card);
+    padding: 1.75rem 2rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .project-card:hover { background: #1b1f1d; }
+  .project-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: transparent;
+    transition: background 0.2s;
+  }
+  .project-card:hover::before { background: var(--accent); }
+  .project-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .project-title {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .project-links { display: flex; gap: 0.75rem; }
+  .project-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.15s;
+    white-space: nowrap;
+  }
+  .project-link:hover { color: var(--accent); }
+  .project-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    max-width: 640px;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    letter-spacing: 0.04em;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta {}
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+  .exp-org {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+  .exp-role {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .exp-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+  .exp-desc li { list-style: none; padding-left: 1rem; position: relative; margin-bottom: 4px; }
+  .exp-desc li::before { content: '—'; position: absolute; left: 0; color: var(--text-muted); }
+
+  /* CONTACT */
+  #contact { padding-bottom: 100px; }
+  .contact-text {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin-bottom: 2rem;
+  }
+  .contact-links {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    max-width: 480px;
+  }
+  .contact-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row:hover { background: #1b1f1d; }
+  .contact-row:hover .contact-arrow { color: var(--accent); transform: translateX(3px); }
+  .contact-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+  }
+  .contact-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-primary);
+  }
+  .contact-arrow {
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    margin-left: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem clamp(1.5rem, 5vw, 2.5rem);
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 640px) {
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .nav-links { display: none; }
+    h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">ajitesh.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+    <section id="hero">
+    <div class="hero-tag">available for opportunities</div>
+    <h1>Ajitesh Mishra</h1>
+    <p class="hero-sub">
+      Backend engineer focused on building scalable systems, clean APIs, and reliable infrastructure. Skilled in Node.js, Docker, PostgreSQL, and AWS — with end-to-end project delivery and open-source publishing experience.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">get in touch →</a>
+      <a href="#projects" class="btn btn-ghost">view projects</a>
+      <a href="https://github.com/CoderRedwing" target="_blank" class="btn btn-ghost">github ↗</a>
+      <a href="Ajitesh.pdf" download="Ajitesh_Mishra_Resume.pdf" class="btn btn-ghost">resume ↓</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="fade-in">
+    <div class="section-label">about</div>
+    <p class="about-text">
+      I'm a <strong>backend-focused software engineer</strong> with a strong grip on <span class="accent">Node.js, Express.js, Docker, PostgreSQL and AWS</span>. I've built 3 end-to-end projects including an <strong>NPM-published open-source library</strong> and an <strong>AI-powered document analysis tool</strong>.<br><br>
+      I'm comfortable with full deployment pipelines, containerization, and REST API design. My foundation spans DSA, DBMS, OS, and system design — and I care deeply about writing backend code that's clear, modular, and built to last. Currently looking for a <strong>backend or full-stack SDE role</strong> to build and ship real products.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="fade-in">
+    <div class="section-label">skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Languages</div>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Python</span>
+          <span class="tag">C++</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Backend</div>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express.js</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">WebSockets</span>
+          <span class="tag">JWT Auth</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">Prisma ORM</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Databases</div>
+        <div class="tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Cloud & DevOps</div>
+        <div class="tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Docker Compose</span>
+          <span class="tag">AWS EC2</span>
+          <span class="tag">S3</span>
+          <span class="tag">CloudFront</span>
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Frontend</div>
+        <div class="tags">
+          <span class="tag">React.js</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">AI & Tools</div>
+        <div class="tags">
+          <span class="tag">Google Gemini API</span>
+          <span class="tag">TogetherAI</span>
+          <span class="tag">Git</span>
+          <span class="tag">Postman</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">CS Fundamentals</div>
+        <div class="tags">
+          <span class="tag">DSA</span>
+          <span class="tag">OOP</span>
+          <span class="tag">OS</span>
+          <span class="tag">DBMS</span>
+          <span class="tag">System Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="fade-in">
+    <div class="section-label">projects</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Gold Investment AI Workflow</span>
+          <div class="project-links">
+            <a href="https://github.com/CoderRedwing/Gold-Investment-AI-Workflow.git" class="project-link" target="_blank">github ↗</a>
+            <!-- <a href="#" class="project-link" target="_blank">live ↗</a> -->
+          </div>
+        </div>
+        <p class="project-desc">Production backend integrating Google Gemini AI to serve a context-aware gold investment advisor API. Implements a Digital Gold Purchase API that fetches live gold prices via GoldAPI.io, calculates gold quantity per INR investment, and persists transactions in PostgreSQL using Prisma ORM. Deployed on Render with a relational schema including users and purchases tables with foreign key relationships.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">Express.js</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">Prisma</span>
+          <span class="stack-tag">Gemini API</span>
+          <span class="stack-tag">Render</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Online Code Compiler &amp; Browser IDE</span>
+          <div class="project-links">
+            <a href="https://github.com/CoderRedwing/online-code-editor" class="project-link" target="_blank">github ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">Browser-based VS Code-style IDE supporting multi-language code writing and real-time execution. Docker spins up isolated per-request containers preventing cross-user interference and enabling safe untrusted code runs. Deployed on AWS EC2 with static assets via S3 and CloudFront CDN; handles concurrent user sessions without performance degradation.</p>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">Express.js</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">AWS EC2</span>
+          <span class="stack-tag">S3 / CloudFront</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">Legal Document Analysis System</span>
+          <div class="project-links">
+            <a href="https://github.com/CoderRedwing/Legal-Document-Analysis-System" class="project-link" target="_blank">github ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">AI-powered tool that accepts PDF, DOCX, and TXT uploads and uses TogetherAI to extract key clauses, detect risk areas, and generate plain-language summaries. Secure multi-format file ingestion via Multer; document metadata and analysis results persisted in MongoDB. Modular Express.js backend separating upload, parsing, AI inference, and response layers.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">Express.js</span>
+          <span class="stack-tag">MongoDB</span>
+          <span class="stack-tag">Multer</span>
+          <span class="stack-tag">TogetherAI</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-title">ValidateX — Open Source NPM Library</span>
+          <div class="project-links">
+            <a href="https://github.com/CoderRedwing/ValidateX-package.git" class="project-link" target="_blank">github ↗</a>
+            <a href="https://www.npmjs.com/package/validatex-0.1" class="project-link" target="_blank">npm ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">Zero-dependency validation library supporting ES Modules and CommonJS — email, password, phone, credit card, and custom rule validations. Implements the Luhn algorithm for card validation and a domain typo-suggestion engine (e.g. gmal.com → gmail.com). Plugin-style API allowing developers to register custom rules; published with full TypeScript type definitions.</p>
+        <div class="project-stack">
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">NPM</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="fade-in">
+    <div class="section-label">experience</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-date">Jul 2024 — Aug 2024</div>
+          <div class="exp-org">Techitude Tribe Pvt. Ltd.</div>
+        </div>
+        <div>
+          <div class="exp-role">Backend Engineering Intern · Remote</div>
+          <ul class="exp-desc">
+            <li>Built and maintained RESTful backend APIs using Node.js and Express.js to power the Android mobile application</li>
+            <li>Integrated Firebase Realtime Database for live data sync features; handled user authentication using Firebase Auth</li>
+            <li>Collaborated with the Android team to define API contracts and debug client-server integration issues during development sprints</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-date">2021 — 2025</div>
+          <div class="exp-org">AKTU</div>
+        </div>
+        <div>
+          <div class="exp-role">B.Tech — Information Technology</div>
+          <ul class="exp-desc">
+            <li>Dr. A.P.J. Abdul Kalam Technical University, Uttar Pradesh · Graduated June 2025</li>
+            <li>Core coursework: Data Structures, DBMS, Operating Systems, Computer Networks, Software Engineering</li>
+            <li>AWS Cloud Essentials — Coursera (2024)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in">
+    <div class="section-label">contact</div>
+    <p class="contact-text">Open to backend and SDE roles. Feel free to reach out directly.</p>
+    <div class="contact-links">
+      <a href="tel:+919565334169" class="contact-row">
+        <span class="contact-name">phone</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="contact-val">+91 9565334169</span>
+          <span class="contact-arrow">→</span>
+        </span>
+      </a>
+      <a href="mailto:ajiteshmishra2002@gmail.com" class="contact-row">
+        <span class="contact-name">email</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="contact-val">ajiteshmishra2002@gmail.com</span>
+          <span class="contact-arrow">→</span>
+        </span>
+      </a>
+      <a href="https://github.com/CoderRedwing" target="_blank" class="contact-row">
+        <span class="contact-name">github</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="contact-val">github.com/CoderRedwing</span>
+          <span class="contact-arrow">→</span>
+        </span>
+      </a>
+      <a href="https://www.linkedin.com/in/ajitesh-mishra-a32825227/" target="_blank" class="contact-row">
+        <span class="contact-name">linkedin</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="contact-val">linkedin.com/in/ajitesh-mishra</span>
+          <span class="contact-arrow">→</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="footer-text">ajitesh mishra — backend engineer</span>
+  <span class="footer-text">built with html · css · js</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
