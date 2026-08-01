@@ -4,6 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ajitesh Mishra — Backend Engineer</title>
+
+<!-- SEO / Social meta -->
+<meta name="description" content="Ajitesh Mishra — Backend Engineer focused on scalable systems, clean APIs, and reliable infrastructure. Node.js, Docker, PostgreSQL, AWS.">
+<meta name="keywords" content="backend engineer,node.js developer,portfolio,software engineer,full-stack developer,AKTU,SDE">
+<meta name="author" content="Ajitesh Mishra">
+<link rel="canonical" href="https://ajitesh.dev/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ajitesh.dev/">
+<meta property="og:site_name" content="ajitesh.dev">
+<meta property="og:title" content="Ajitesh Mishra — Backend Engineer">
+<meta property="og:description" content="Backend engineer focused on scalable systems, clean APIs, and reliable infrastructure. Node.js, Docker, PostgreSQL, AWS.">
+<meta property="og:image" content="https://ajitesh.dev/og-image.png">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ajitesh Mishra — Backend Engineer">
+<meta name="twitter:description" content="Backend engineer focused on scalable systems, clean APIs, and reliable infrastructure. Node.js, Docker, PostgreSQL, AWS.">
+<meta name="twitter:image" content="https://ajitesh.dev/og-image.png">
+
+<!-- Favicon: quick inline placeholder ("AM" monogram). Replace with a real favicon.ico / favicon.png later -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d0f0e'/%3E%3Ctext x='50' y='64' font-size='42' font-family='monospace' fill='%2300C896' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -76,7 +99,7 @@
   /* LAYOUT */
   main { max-width: 860px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 2.5rem); }
 
-  section { padding: 96px 0 0; }
+  section { padding: 56px 0 0; }
 
   .section-label {
     font-family: var(--mono);
@@ -95,10 +118,8 @@
 
   /* HERO */
   #hero {
-    padding-top: 160px;
-    padding-bottom: 80px;
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 140px;
+    padding-bottom: 40px;
   }
   .hero-tag {
     font-family: var(--mono);
@@ -133,8 +154,50 @@
     color: var(--text-secondary);
     max-width: 520px;
     line-height: 1.75;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
+
+  .hero-sub .accent {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* HERO LAYOUT (text + photo) */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .hero-photo {
+    width: 280px;
+    height: 280px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(15%);
+  }
+  .hero-photo .photo-placeholder {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 1rem;
+  }
+  @media (max-width: 700px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { width: 140px; height: 140px; }
+  }
+
   .hero-cta {
     display: flex; gap: 1rem; flex-wrap: wrap;
   }
@@ -175,6 +238,73 @@
     font-weight: 500;
   }
   .about-text .accent { color: var(--accent); }
+
+  /* GITHUB ACTIVITY */
+  .activity-wrap {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-card);
+    padding: 1.5rem;
+    overflow-x: auto;
+  }
+  .gh-cal-months {
+    display: grid;
+    gap: 3px;
+    margin-bottom: 5px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .gh-cal-grid {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 3px;
+  }
+  .gh-cal-cell {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    background: var(--border);
+    cursor: default;
+  }
+  .gh-cal-cell[data-level="0"] { background: var(--border); }
+  .gh-cal-cell[data-level="1"] { background: #00c8962e; }
+  .gh-cal-cell[data-level="2"] { background: #00c89660; }
+  .gh-cal-cell[data-level="3"] { background: #00c896a0; }
+  .gh-cal-cell[data-level="4"] { background: var(--accent); }
+  .gh-cal-legend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+  .gh-cal-legend .gh-cal-cell { width: 10px; height: 10px; cursor: default; }
+  .gh-cal-tooltip {
+    position: absolute;
+    display: none;
+    background: #000;
+    color: #e8ede9;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border-hover);
+    pointer-events: none;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .activity-caption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    letter-spacing: 0.03em;
+  }
 
   /* SKILLS */
   .skills-grid {
@@ -237,6 +367,30 @@
     transition: background 0.2s;
   }
   .project-card:hover::before { background: var(--accent); }
+  .project-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 5px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #131614 0%, #1b1f1d 60%, var(--accent-dim) 100%);
+    border: 1px solid var(--border);
+  }
+  .project-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .project-thumb .thumb-fallback {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
   .project-header {
     display: flex; align-items: flex-start;
     justify-content: space-between; gap: 1rem;
@@ -360,6 +514,31 @@
     margin-left: 1rem;
   }
 
+  /* ICON ROW */
+  .icon-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .icon-btn:hover {
+    border-color: var(--accent-border);
+    color: var(--accent);
+    background: #1b1f1d;
+  }
+  .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
   /* FOOTER */
   footer {
     border-top: 1px solid var(--border);
@@ -397,8 +576,7 @@
 <nav>
   <a href="#hero" class="nav-logo">ajitesh.dev</a>
   <ul class="nav-links">
-    <li><a href="#about">about</a></li>
-    <li><a href="#skills">skills</a></li>
+    <li><a href="#hero">$whoami</a></li>
     <li><a href="#projects">projects</a></li>
     <li><a href="#experience">experience</a></li>
     <li><a href="#contact">contact</a></li>
@@ -407,28 +585,50 @@
 
 <main>
 
-  <!-- HERO -->
-    <section id="hero">
-    <div class="hero-tag">available for opportunities</div>
-    <h1>Ajitesh Mishra</h1>
-    <p class="hero-sub">
-      Backend engineer focused on building scalable systems, clean APIs, and reliable infrastructure. Skilled in Node.js, Docker, PostgreSQL, and AWS — with end-to-end project delivery and open-source publishing experience.
-    </p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary">get in touch →</a>
-      <a href="#projects" class="btn btn-ghost">view projects</a>
-      <a href="https://github.com/CoderRedwing" target="_blank" class="btn btn-ghost">github ↗</a>
-      <a href="Ajitesh.pdf" download="Ajitesh_Mishra_Resume.pdf" class="btn btn-ghost">resume ↓</a>
+  <!-- HERO / WHOAMI -->
+  <section id="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">available for opportunities</div>
+        <h1>Ajitesh Mishra</h1>
+        <p class="hero-sub">
+          I've shipped <span class="accent">5 end-to-end projects</span> including an <span class="accent">NPM-published open-source library</span> and an AI-powered document analysis tool, plus <span class="accent">1 backend engineering internship</span>. Graduated <span class="accent">B.Tech IT in 2025</span>, with a foundation spanning DSA, DBMS, OS, and system design.
+          <br><br>
+          Currently looking for a <span class="accent">backend or full-stack SDE role</span> to build and ship real products.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">get in touch →</a>
+          <a href="#projects" class="btn btn-ghost">view projects</a>
+          <a href="Ajitesh.pdf" download="Ajitesh_Mishra_Resume.pdf" class="btn btn-ghost">resume ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        Replace with: <img src="ajp.png" alt="Ajitesh Mishra">
+        <span class="photo-placeholder">photo pending</span>
+      </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="fade-in">
-    <div class="section-label">about</div>
-    <p class="about-text">
-      I'm a <strong>backend-focused software engineer</strong> with a strong grip on <span class="accent">Node.js, Express.js, Docker, PostgreSQL and AWS</span>. I've built 3 end-to-end projects including an <strong>NPM-published open-source library</strong> and an <strong>AI-powered document analysis tool</strong>.<br><br>
-      I'm comfortable with full deployment pipelines, containerization, and REST API design. My foundation spans DSA, DBMS, OS, and system design — and I care deeply about writing backend code that's clear, modular, and built to last. Currently looking for a <strong>backend or full-stack SDE role</strong> to build and ship real products.
-    </p>
+  <!-- GITHUB ACTIVITY -->
+  <section id="activity" class="fade-in">
+    <div class="section-label">activity</div>
+    <div class="activity-wrap">
+      <div class="gh-cal-months" id="gh-cal-months"></div>
+      <div class="gh-cal-grid" id="gh-cal-grid"></div>
+      <div class="gh-cal-legend">
+        <span>Less</span>
+        <span class="gh-cal-cell" data-level="0"></span>
+        <span class="gh-cal-cell" data-level="1"></span>
+        <span class="gh-cal-cell" data-level="2"></span>
+        <span class="gh-cal-cell" data-level="3"></span>
+        <span class="gh-cal-cell" data-level="4"></span>
+        <span>More</span>
+      </div>
+      <div class="activity-caption" id="gh-cal-caption">github.com/CoderRedwing — contribution history</div>
+    </div>
+    <div id="gh-cal-tooltip" class="gh-cal-tooltip"></div>
   </section>
 
   <!-- SKILLS -->
@@ -513,11 +713,36 @@
     <div class="projects-grid">
 
       <div class="project-card">
+        <div class="project-thumb">
+           <img src="medrankcbt.png" alt="MedRankCBT screenshot">
+          <span class="thumb-fallback"></span>
+        </div>
+        <div class="project-header">
+          <span class="project-title">MedRankCBT</span>
+          <div class="project-links">
+            <a href="https://medrank-cbt-platform.vercel.app/" class="project-link" target="_blank">live ↗</a>
+            <a href="https://github.com/CoderRedwing/medrank-cbt-platform.git" class="project-link" target="_blank">github ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">Full-stack NEET PG exam preparation platform built from scratch — CBT-style timed test sections replicating real exam conditions, AI tutor with token-budgeted responses, live quiz scheduling, score-based paper unlocking, and post-test performance analysis with an AIR predictor.</p>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">MongoDB</span>
+          <span class="stack-tag">JWT</span>
+          <span class="stack-tag">Gemini API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">
+           <img src="gold.png" alt="Gold Investment AI Workflow screenshot">
+          <span class="thumb-fallback"></span>
+        </div>
         <div class="project-header">
           <span class="project-title">Gold Investment AI Workflow</span>
           <div class="project-links">
             <a href="https://github.com/CoderRedwing/Gold-Investment-AI-Workflow.git" class="project-link" target="_blank">github ↗</a>
-            <!-- <a href="#" class="project-link" target="_blank">live ↗</a> -->
           </div>
         </div>
         <p class="project-desc">Production backend integrating Google Gemini AI to serve a context-aware gold investment advisor API. Implements a Digital Gold Purchase API that fetches live gold prices via GoldAPI.io, calculates gold quantity per INR investment, and persists transactions in PostgreSQL using Prisma ORM. Deployed on Render with a relational schema including users and purchases tables with foreign key relationships.</p>
@@ -532,6 +757,10 @@
       </div>
 
       <div class="project-card">
+        <div class="project-thumb">
+         <img src="onlinecode.png" alt="Online Code Compiler screenshot">
+          <span class="thumb-fallback"></span>
+        </div>
         <div class="project-header">
           <span class="project-title">Online Code Compiler &amp; Browser IDE</span>
           <div class="project-links">
@@ -549,10 +778,15 @@
         </div>
       </div>
 
-      <div class="project-card">
+      <!-- <div class="project-card">
+        <div class="project-thumb">
+           <img src="legal.png" alt="Legal Document Analysis System screenshot">
+          <span class="thumb-fallback"></span>
+        </div>
         <div class="project-header">
           <span class="project-title">Legal Document Analysis System</span>
           <div class="project-links">
+            <a href="PASTE_LIVE_URL_HERE" class="project-link" target="_blank">live ↗</a>
             <a href="https://github.com/CoderRedwing/Legal-Document-Analysis-System" class="project-link" target="_blank">github ↗</a>
           </div>
         </div>
@@ -564,12 +798,17 @@
           <span class="stack-tag">Multer</span>
           <span class="stack-tag">TogetherAI</span>
         </div>
-      </div>
+      </div> -->
 
       <div class="project-card">
+        <div class="project-thumb">
+          <img src="npm.png" alt="ValidateX screenshot">
+          <span class="thumb-fallback"></span>
+        </div>
         <div class="project-header">
           <span class="project-title">ValidateX — Open Source NPM Library</span>
           <div class="project-links">
+            <a href="PASTE_LIVE_URL_HERE" class="project-link" target="_blank">docs ↗</a>
             <a href="https://github.com/CoderRedwing/ValidateX-package.git" class="project-link" target="_blank">github ↗</a>
             <a href="https://www.npmjs.com/package/validatex-0.1" class="project-link" target="_blank">npm ↗</a>
           </div>
@@ -593,7 +832,7 @@
 
       <div class="exp-item">
         <div class="exp-meta">
-          <div class="exp-date">Jul 2024 — Aug 2024</div>
+          <div class="exp-date">Jul 2024 — Sep 2024</div>
           <div class="exp-org">Techitude Tribe Pvt. Ltd.</div>
         </div>
         <div>
@@ -628,6 +867,22 @@
   <section id="contact" class="fade-in">
     <div class="section-label">contact</div>
     <p class="contact-text">Open to backend and SDE roles. Feel free to reach out directly.</p>
+
+    <div class="icon-row">
+      <a href="https://github.com/CoderRedwing" target="_blank" class="icon-btn" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.016-2.04-3.338.725-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.42-1.305.763-1.605-2.665-.303-5.466-1.333-5.466-5.93 0-1.31.469-2.38 1.236-3.22-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.4 3.003-.404 1.02.004 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.805 5.624-5.478 5.92.43.372.823 1.103.823 2.222 0 1.604-.014 2.896-.014 3.29 0 .32.216.694.825.576C20.565 21.795 24 17.296 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/ajitesh-mishra-a32825227/" target="_blank" class="icon-btn" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.94v5.666H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.114 20.452H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://x.com/ajiteshm22" target="_blank" class="icon-btn" aria-label="X (Twitter)" title="X / Twitter">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="mailto:ajiteshmishra2002@gmail.com" class="icon-btn" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+
     <div class="contact-links">
       <a href="tel:+919565334169" class="contact-row">
         <span class="contact-name">phone</span>
@@ -640,20 +895,6 @@
         <span class="contact-name">email</span>
         <span style="display:flex;align-items:center;gap:8px">
           <span class="contact-val">ajiteshmishra2002@gmail.com</span>
-          <span class="contact-arrow">→</span>
-        </span>
-      </a>
-      <a href="https://github.com/CoderRedwing" target="_blank" class="contact-row">
-        <span class="contact-name">github</span>
-        <span style="display:flex;align-items:center;gap:8px">
-          <span class="contact-val">github.com/CoderRedwing</span>
-          <span class="contact-arrow">→</span>
-        </span>
-      </a>
-      <a href="https://www.linkedin.com/in/ajitesh-mishra-a32825227/" target="_blank" class="contact-row">
-        <span class="contact-name">linkedin</span>
-        <span style="display:flex;align-items:center;gap:8px">
-          <span class="contact-val">linkedin.com/in/ajitesh-mishra</span>
           <span class="contact-arrow">→</span>
         </span>
       </a>
@@ -672,6 +913,81 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+<script>
+(async function() {
+  const GH_USERNAME = 'CoderRedwing';
+  const grid = document.getElementById('gh-cal-grid');
+  const monthsEl = document.getElementById('gh-cal-months');
+  const tooltip = document.getElementById('gh-cal-tooltip');
+  const caption = document.getElementById('gh-cal-caption');
+  if (!grid) return;
+
+  try {
+    const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${GH_USERNAME}?y=last`);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    const days = data.contributions;
+    if (!days || !days.length) throw new Error('No data');
+
+    const firstDate = new Date(days[0].date + 'T00:00:00');
+    const firstDow = firstDate.getDay(); // 0 = Sun
+    const padded = new Array(firstDow).fill(null).concat(days);
+
+    const weeks = [];
+    for (let i = 0; i < padded.length; i += 7) weeks.push(padded.slice(i, i + 7));
+
+    grid.style.gridTemplateColumns = `repeat(${weeks.length}, 11px)`;
+    grid.style.gridTemplateRows = `repeat(7, 11px)`;
+
+    weeks.forEach((week, wi) => {
+      week.forEach((day, di) => {
+        const cell = document.createElement('div');
+        cell.className = 'gh-cal-cell';
+        cell.style.gridColumn = wi + 1;
+        cell.style.gridRow = di + 1;
+        if (day) {
+          cell.dataset.level = day.level;
+          cell.addEventListener('mouseenter', () => {
+            const dt = new Date(day.date + 'T00:00:00');
+            const label = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            tooltip.textContent = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${label}`;
+            tooltip.style.display = 'block';
+            const rect = cell.getBoundingClientRect();
+            tooltip.style.left = (rect.left + window.scrollX - 20) + 'px';
+            tooltip.style.top = (rect.top + window.scrollY - 34) + 'px';
+          });
+          cell.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+        } else {
+          cell.style.visibility = 'hidden';
+        }
+        grid.appendChild(cell);
+      });
+    });
+
+    let lastMonth = -1;
+    monthsEl.style.gridTemplateColumns = `repeat(${weeks.length}, 11px)`;
+    weeks.forEach((week, wi) => {
+      const firstValid = week.find(d => d);
+      if (firstValid) {
+        const m = new Date(firstValid.date + 'T00:00:00').getMonth();
+        if (m !== lastMonth) {
+          lastMonth = m;
+          const label = document.createElement('span');
+          label.textContent = new Date(firstValid.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short' });
+          label.style.gridColumn = wi + 1;
+          monthsEl.appendChild(label);
+        }
+      }
+    });
+
+    const total = days.reduce((sum, d) => sum + d.count, 0);
+    caption.textContent = `${total} contributions in the last year · github.com/${GH_USERNAME}`;
+  } catch (err) {
+    grid.parentElement.innerHTML = `<div class="activity-caption">Live GitHub activity unavailable right now — view directly on <a href="https://github.com/${GH_USERNAME}" target="_blank" style="color:var(--accent)">github.com/${GH_USERNAME}</a></div>`;
+  }
+})();
 </script>
 
 </body>
